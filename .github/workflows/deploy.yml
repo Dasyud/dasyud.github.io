@@ -28,6 +28,9 @@ jobs:
         run: npm ci
       - name: Build Quartz
         run: npx quartz build
+      # Quartz strips .html from content files, so copy Google's verification file as is
+      - name: Add Google Search Console verification
+        run: cp google940818ee0e2f36b9.html public/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
