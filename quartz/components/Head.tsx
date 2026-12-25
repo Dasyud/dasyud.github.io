@@ -5,6 +5,33 @@ import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 import { CustomOgImagesEmitterName } from "../plugins/emitters/ogImage"
+
+// schema.org data for the homepage, so search engines can tie the site to its author.
+// Invisible on the page; keep in sync with the bio and links in content/index.md.
+const personJsonLd = (baseUrl: string) => ({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: "Aditya Soni",
+    url: `https://${baseUrl}/`,
+    image: `https://${baseUrl}/me.webp`,
+    jobTitle: "M.Sc. student",
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: "University of Alberta",
+      url: "https://www.ualberta.ca/",
+    },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "BITS Pilani, Hyderabad" },
+    sameAs: [
+      "https://scholar.google.com/citations?hl=en&user=DiBVENwAAAAJ",
+      "https://github.com/dasyud",
+      "https://twitter.com/aditya_soni25",
+      "https://in.linkedin.com/in/adityasoni1225",
+    ],
+  },
+})
+
 export default (() => {
   const Head: QuartzComponent = ({
     cfg,
@@ -90,6 +117,12 @@ export default (() => {
         <link rel="icon" href={iconPath} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
+        {cfg.baseUrl && fileData.slug === "index" && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(cfg.baseUrl)) }}
+          />
+        )}
         <link href={fontStylePath} rel="stylesheet" type="text/css" spa-preserve />
 
         {css.map((resource) => CSSResourceToStyleElement(resource, true))}

@@ -1,5 +1,6 @@
 ---
 title: Aditya Soni
+description: Aditya Soni is an M.Sc. student in reinforcement learning at the University of Alberta's RLAI lab, advised by Martha White, and previously at Microsoft Research India.
 enableToc: false
 ---
 
